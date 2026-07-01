@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: group-organizer-postgres
+    environment:
+      POSTGRES_DB: group_organizer
+      POSTGRES_USER: group_organizer
+      POSTGRES_PASSWORD: group_organizer
+    ports:
+      - "5432:5432"
+    volumes:
+      - group-organizer-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U group_organizer -d group_organizer"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  group-organizer-postgres-data:
