@@ -1,0 +1,86 @@
+@baseUrl = http://localhost:8080
+@ownerUserId = 00000000-0000-0000-0000-000000000001
+@memberUserId = 00000000-0000-0000-0000-000000000002
+@groupId = 00000000-0000-0000-0000-000000000003
+@todoId = 00000000-0000-0000-0000-000000000004
+
+### Create owner user
+POST {{baseUrl}}/api/v1/users
+Content-Type: application/json
+
+{
+  "email": "owner@example.com",
+  "displayName": "Owner"
+}
+
+### Create member user
+POST {{baseUrl}}/api/v1/users
+Content-Type: application/json
+
+{
+  "email": "member@example.com",
+  "displayName": "Member"
+}
+
+### Create group
+POST {{baseUrl}}/api/v1/groups
+Content-Type: application/json
+
+{
+  "name": "Family",
+  "description": "Shared household",
+  "createdByUserId": "{{ownerUserId}}"
+}
+
+### Add member to group
+POST {{baseUrl}}/api/v1/groups/{{groupId}}/members
+Content-Type: application/json
+
+{
+  "userId": "{{memberUserId}}",
+  "role": "MEMBER"
+}
+
+### Create todo
+POST {{baseUrl}}/api/v1/groups/{{groupId}}/todos
+Content-Type: application/json
+
+{
+  "title": "Milch kaufen",
+  "description": "Zwei Liter Vollmilch",
+  "priority": "MEDIUM",
+  "assignedToUserId": "{{memberUserId}}",
+  "dueAt": "2026-07-04T16:00:00Z",
+  "createdByUserId": "{{ownerUserId}}"
+}
+
+### List todos
+GET {{baseUrl}}/api/v1/groups/{{groupId}}/todos?status=OPEN&includeCompleted=true
+
+### Get todo
+GET {{baseUrl}}/api/v1/groups/{{groupId}}/todos/{{todoId}}
+
+### Update todo
+PUT {{baseUrl}}/api/v1/groups/{{groupId}}/todos/{{todoId}}
+Content-Type: application/json
+
+{
+  "title": "Brot kaufen",
+  "description": "Vollkornbrot",
+  "priority": "HIGH",
+  "assignedToUserId": null,
+  "dueAt": "2026-07-05T09:00:00Z",
+  "actorUserId": "{{ownerUserId}}"
+}
+
+### Change todo status
+PATCH {{baseUrl}}/api/v1/groups/{{groupId}}/todos/{{todoId}}/status
+Content-Type: application/json
+
+{
+  "status": "DONE",
+  "actorUserId": "{{memberUserId}}"
+}
+
+### Delete todo
+DELETE {{baseUrl}}/api/v1/groups/{{groupId}}/todos/{{todoId}}?actorUserId={{ownerUserId}}
