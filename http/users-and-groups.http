@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:8080
+@userId = 00000000-0000-0000-0000-000000000001
+@groupId = 00000000-0000-0000-0000-000000000002
+@memberUserId = 00000000-0000-0000-0000-000000000003
+
+### Create user
+POST {{baseUrl}}/api/v1/users
+Content-Type: application/json
+
+{
+  "email": "markus@example.com",
+  "displayName": "Markus"
+}
+
+### Get user
+GET {{baseUrl}}/api/v1/users/{{userId}}
+
+### Create group
+POST {{baseUrl}}/api/v1/groups
+Content-Type: application/json
+
+{
+  "name": "Family",
+  "description": "Shared household",
+  "createdByUserId": "{{userId}}"
+}
+
+### Get group
+GET {{baseUrl}}/api/v1/groups/{{groupId}}
+
+### Add member as admin
+POST {{baseUrl}}/api/v1/groups/{{groupId}}/members
+Content-Type: application/json
+
+{
+  "userId": "{{memberUserId}}",
+  "role": "ADMIN"
+}
+
+### Add member as member
+POST {{baseUrl}}/api/v1/groups/{{groupId}}/members
+Content-Type: application/json
+
+{
+  "userId": "{{memberUserId}}",
+  "role": "MEMBER"
+}
+
+### List group members
+GET {{baseUrl}}/api/v1/groups/{{groupId}}/members
